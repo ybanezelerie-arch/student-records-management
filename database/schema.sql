@@ -1,0 +1,21 @@
+
+CREATE DATABASE IF NOT EXISTS student_api
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE student_api;
+
+CREATE TABLE IF NOT EXISTS students (
+    id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+    first_name VARCHAR(80) NOT NULL,
+    middle_initial CHAR(1) DEFAULT NULL,
+    last_name VARCHAR(80) NOT NULL,
+    program ENUM('BSIT', 'BSIS', 'BSCS') NOT NULL,
+    year_level TINYINT(3) UNSIGNED NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
